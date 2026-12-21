@@ -3,6 +3,7 @@
 A self-hosted practice site for test automation. It has 17 deliberately tricky UI pages for Playwright and Selenium, and a documented REST API for Postman. You write all the tests; TestLab is the thing under test.
 
 - Every interactive element has a stable `data-testid`.
+- A menu on the left lists the sections; click one to show its pages (on narrow screens, behind the **All pages** button).
 - **Hard mode** (`?hard=1`, or the switch in the header) removes test IDs and scrambles every `id` and `class`, so you have to use role, text and XPath locators.
 - `POST /api/reset` puts the database back to exactly the seeded state, so tests can start clean.
 - Everything is local (fonts, images, Swagger UI), so it works offline.

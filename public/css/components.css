@@ -1,5 +1,5 @@
 /*
- * Shared components: header, switches, buttons, page intro, catalogue, specimen, footer,
+ * Shared components: header, side menu, switches, buttons, page intro, catalogue, specimen, footer,
  * toasts, the Hard mode band and the "Show test IDs" overlay. See base.css for the rules that
  * keep these working in Hard mode.
  */
@@ -79,6 +79,173 @@
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-5);
   margin-left: auto;
+}
+
+/* ---- Skip link: off screen until it has focus ---- */
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 110;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-m);
+  background: var(--inspector);
+  color: var(--inspector-ink);
+  font-weight: 600;
+}
+
+.skip-link:not(:focus) {
+  transform: translateY(-200%);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ---- Side menu: every page. Folded behind a button, or a left column on wide screens ---- */
+
+.side-nav {
+  border-bottom: 1px solid var(--rule);
+  background: var(--sheet);
+  font-size: 0.9rem;
+}
+
+.side-nav-toggle,
+.side-nav-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.side-nav-toggle {
+  padding: var(--space-3) var(--space-5);
+  font-weight: 600;
+}
+
+.side-nav-toggle:focus-visible {
+  outline-offset: -2px;
+}
+
+/* The arrow: points down when closed, up when open. */
+.side-nav-toggle::after,
+.side-nav-title::after {
+  content: '';
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-25%) rotate(45deg);
+}
+
+.side-nav-toggle[aria-expanded='true']::after,
+.side-nav-title[aria-expanded='true']::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.side-nav-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-2) var(--space-5);
+  align-items: start;
+  padding: var(--space-3) var(--space-5) var(--space-5);
+}
+
+.side-nav-heading {
+  --casl: 1;
+  padding: var(--space-5) var(--space-5) 0;
+  font-size: var(--step-1);
+  font-weight: 800;
+}
+
+.side-nav-title {
+  --casl: 1;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-s);
+  color: var(--accent);
+  font-size: var(--step-0);
+  font-weight: 800;
+}
+
+.side-nav-title:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.side-nav ul {
+  margin-top: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.side-nav ul ul {
+  margin: 0 0 0 var(--space-4);
+}
+
+.side-nav a {
+  display: block;
+  padding: var(--space-1) var(--space-3);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-s);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.side-nav a:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.side-nav a[aria-current='page'] {
+  border-left-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  font-weight: 700;
+}
+
+@media (max-width: 71.99rem) {
+  /* The button already names the menu here. */
+  .side-nav-heading,
+  .side-nav-toggle[aria-expanded='false'] ~ .side-nav-list {
+    display: none;
+  }
+}
+
+@media (min-width: 72rem) {
+  body:has(> .side-nav) {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .site-header,
+  .site-footer {
+    grid-column: 1 / -1;
+  }
+
+  /* The column runs the full height; the menu stays in view and scrolls on its own. */
+  .side-nav {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    /* Leaves room for the header, so the end is reachable before the page scrolls. */
+    max-height: calc(100vh - 4.75rem);
+    scrollbar-width: thin;
+    overflow-y: auto;
+    border-bottom: 0;
+    background: none;
+  }
+
+  .side-nav-toggle {
+    display: none;
+  }
+
+  .side-nav-list {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-2) var(--space-3) var(--space-5);
+  }
 }
 
 /* ---- Switch (role="switch", state in aria-checked) ---- */

@@ -1,5 +1,6 @@
 /**
- * Every practice page, grouped by what it trains. The home page is built from this list.
+ * Every practice page, grouped by what it trains. The home page and the side menu are built from
+ * this list. `related` pages are reached from a practice page and are listed under it in the menu.
  * When a page is built (M8–M15), set `built: true` so its entry becomes a link.
  * Each group has a `key` that picks its colour (`data-group` in base.css); every page in a group
  * carries the same `data-group` on its `<html>` element.
@@ -17,6 +18,11 @@ export const GROUPS = [
         description: 'Log in, register, reset a password and reach a protected dashboard.',
         practise: 'good and bad credentials, validation messages, lockout, remember me',
         built: true,
+        related: [
+          { slug: 'register', title: 'Register' },
+          { slug: 'forgot-password', title: 'Forgot password' },
+          { slug: 'dashboard', title: 'Dashboard' },
+        ],
       },
       {
         slug: 'forms',
@@ -136,6 +142,11 @@ export const GROUPS = [
         description: 'Browse products, fill a cart, check out and see your order history.',
         practise: 'end-to-end journeys, API checks after UI actions',
         built: true,
+        related: [
+          { slug: 'cart', title: 'Cart' },
+          { slug: 'checkout', title: 'Checkout' },
+          { slug: 'orders', title: 'Orders' },
+        ],
       },
     ],
   },
@@ -157,6 +168,7 @@ export const GROUPS = [
         description: 'Broken images and links, console errors, an uncaught exception, a slow page.',
         practise: 'console and network assertions, error detection',
         built: true,
+        related: [{ slug: 'slow', title: 'Slow page' }],
       },
     ],
   },
