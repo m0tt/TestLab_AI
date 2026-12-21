@@ -4,7 +4,7 @@
 > This file lives at `docs/plan.md` in the project.
 
 ## Context
-You want one self-hosted site for practising UI automation (Playwright, Selenium) and API testing (Postman). The site should cover every common HTML/JS/CSS pattern, including the awkward ones. It also needs a documented REST API with realistic auth, validation and errors. The project lives in `/home/msnd/Workspace/TestLab_AI_ver2` (GitHub: `m0tt/TestLab`). Node 24 is installed via `nvm` (M0); Python 3 and Docker are also available.
+You want one self-hosted site for practising UI automation (Playwright, Selenium) and API testing (Postman). The site should cover every common HTML/JS/CSS pattern, including the awkward ones. It also needs a documented REST API with realistic auth, validation and errors. The project lives in `/home/msnd/Workspace/Projects/TestLab_AI` (GitHub: `m0tt/TestLab_AI`). Node 24 is installed via `nvm` (M0); Python 3 and Docker are also available.
 
 Choices made: **Node + Express + TypeScript** backend, **vanilla HTML/CSS/JS** frontend, **SQLite** with a reset endpoint. **No test code is written**: you write all Playwright, Selenium and Postman tests yourself.
 

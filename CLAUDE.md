@@ -87,5 +87,5 @@ Before calling a module done, run `npm run lint && npm run typecheck && npm run 
 
 ## Git
 
-- Remote: `git@github.com:m0tt/TestLab.git` (SSH; HTTPS has no credentials on this machine). Branch: `main`.
+- Remote: `git@github.com:m0tt/TestLab_AI.git` (SSH; HTTPS has no credentials on this machine). Branch: `main`.
 - Commit and push only when asked. One commit per module is the norm, with a message like `Add authentication (M2)`.
